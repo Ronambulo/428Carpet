@@ -49,3 +49,4 @@ Ramas con las mismas funciones comparten número de mod; solo cambia lo que va t
 - Lo que no se puede usar se oculta, no se pone en gris.
 - Todas las pantallas del menú usan `computeStandardPanel()` para tener el mismo tamaño.
 - Las reglas heredadas de Aeternum mantienen sus valores por defecto.
+- Reglas: las que activan o configuran piezas del mod (dock, HUD, menús, comandos de herramientas) van en `Settings428` (categoría `428`); las que cambian el comportamiento de Minecraft van en `Carpet428Settings` (AECarpet, categoría `CARPET428`). `SettingsSplitTest` comprueba el reparto. No renombres reglas: `carpet.conf` guarda los valores por nombre.

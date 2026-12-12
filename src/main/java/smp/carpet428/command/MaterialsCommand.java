@@ -13,7 +13,7 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.Style;
-import smp.carpet428.Carpet428Settings;
+import smp.carpet428.Settings428;
 import smp.carpet428.materials.MaterialsStore;
 import smp.carpet428.network.MaterialsNetworking;
 
@@ -25,7 +25,7 @@ public final class MaterialsCommand {
 
 	public static void register(CommandDispatcher<CommandSourceStack> d) {
 		d.register(literal("projects")
-			.requires(s -> Carpet428Settings.commandProjects)
+			.requires(s -> Settings428.commandProjects)
 			.executes(c -> {
 				try {
 					MaterialsNetworking.send(c.getSource().getPlayerOrException());

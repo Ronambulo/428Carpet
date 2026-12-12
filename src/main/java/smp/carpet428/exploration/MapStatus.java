@@ -12,7 +12,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.levelgen.Heightmap;
-import smp.carpet428.Carpet428Settings;
+import smp.carpet428.Settings428;
 import smp.carpet428.network.ExplorationMapStatusPayload;
 import smp.carpet428.network.ExplorationMapStatusRequestPayload;
 
@@ -38,7 +38,7 @@ public final class MapStatus {
         if (sendPlayers) last[1] = now;
         ServerLevel level = level(server, p.dimension());
         List<ExplorationMapStatusPayload.Player> players = new ArrayList<>();
-        if (sendPlayers && level != null && Carpet428Settings.mapShowAllPlayers) {
+        if (sendPlayers && level != null && Settings428.mapShowAllPlayers) {
             for (ServerPlayer other : level.players()) {
                 if (other == player || (other.isSpectator() && !player.isSpectator())) continue;
                 players.add(new ExplorationMapStatusPayload.Player(other.getScoreboardName(), other.getUUID(), other.getX(), other.getZ(), other.getYRot()));

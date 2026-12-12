@@ -35,7 +35,7 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import smp.carpet428.Carpet428;
-import smp.carpet428.Carpet428Settings;
+import smp.carpet428.Settings428;
 import smp.carpet428.network.PerimeterNetworking;
 
 /** Distributed tick-based perimeter scanner with 3D BFS cluster grouping. */
@@ -109,7 +109,7 @@ public final class PerimeterScanner {
     }
 
     public static void onBlockStateChange(ServerLevel world, BlockPos pos, BlockState oldState, BlockState newState) {
-        if (!Carpet428Settings.commandPerimeters) return;
+        if (!Settings428.commandPerimeters) return;
         if (PerimeterStore.all().isEmpty()) return;
         int px = pos.getX(), py = pos.getY(), pz = pos.getZ();
         ChunkPos cp = null;

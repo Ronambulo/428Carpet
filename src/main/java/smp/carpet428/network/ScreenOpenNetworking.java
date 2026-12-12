@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import smp.carpet428.Carpet428Settings;
+import smp.carpet428.Settings428;
 import smp.carpet428.carefulbreak.CarefulBreakStore;
 import smp.carpet428.motd.JoinMotd;
 import smp.carpet428.motd.MotdTaskStore;
@@ -29,15 +30,15 @@ public final class ScreenOpenNetworking {
             ServerPlayer player = context.player();
             switch (payload.screen()) {
                 case "dock" -> sendDockState(player);
-                case "perimeters" -> { if (Carpet428Settings.commandPerimeters) PerimeterNetworking.sendSnapshot(player, true); }
-                case "guide" -> { if (Carpet428Settings.commandGuide) GuideNetworking.send(player, true); }
-                case "materials", "projects" -> { if (Carpet428Settings.commandProjects) MaterialsNetworking.send(player); }
-                case "exploration" -> { if (Carpet428Settings.explorationManager) ExplorationMapNetworking.open(player); }
-                case "actions" -> { if (Carpet428Settings.commandActions) CommandPacksNetworking.sendSnapshot(player, true); }
+                case "perimeters" -> { if (Settings428.commandPerimeters) PerimeterNetworking.sendSnapshot(player, true); }
+                case "guide" -> { if (Settings428.commandGuide) GuideNetworking.send(player, true); }
+                case "materials", "projects" -> { if (Settings428.commandProjects) MaterialsNetworking.send(player); }
+                case "exploration" -> { if (Settings428.explorationManager) ExplorationMapNetworking.open(player); }
+                case "actions" -> { if (Settings428.commandActions) CommandPacksNetworking.sendSnapshot(player, true); }
                 case "rules" -> { if (player.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)) CarpetRulesNetworking.sendSnapshot(player, true); }
-                case "stats", "registry" -> { if (Carpet428Settings.commandStats && player.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)) StatsNetworking.sendSnapshot(player, true); }
+                case "stats", "registry" -> { if (Settings428.commandStats && player.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)) StatsNetworking.sendSnapshot(player, true); }
                 // Inventarios solo necesita la lista del Registro (bots y offline): sin abrir pantalla ni suscribirse.
-                case "inventories" -> { if (Carpet428Settings.commandStats && player.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)) StatsNetworking.sendSnapshot(player, false); }
+                case "inventories" -> { if (Settings428.commandStats && player.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)) StatsNetworking.sendSnapshot(player, false); }
             }
         }));
         ServerPlayNetworking.registerGlobalReceiver(MotdTasksSavePayload.ID, (payload, context) -> context.server().execute(() -> {
@@ -52,7 +53,7 @@ public final class ScreenOpenNetworking {
         }));
         ServerPlayNetworking.registerGlobalReceiver(TodoActionPayload.ID, (payload, context) -> context.server().execute(() -> {
             ServerPlayer player = context.player();
-            if (!Carpet428Settings.todoList) return;
+            if (!Settings428.todoList) return;
             switch (payload.action()) {
                 case "add" -> {
                     String note = payload.text() == null ? "" : payload.text().strip();
@@ -80,23 +81,23 @@ public final class ScreenOpenNetworking {
         DockState state = new DockState();
         state.activeTime = JoinMotd.activeTime();
         state.tasks = MotdTaskStore.all();
-        state.todos = Carpet428Settings.todoList ? TodoListStore.getNotes(player.getUUID()) : List.of();
+        state.todos = Settings428.todoList ? TodoListStore.getNotes(player.getUUID()) : List.of();
         state.isOp = player.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER);
-        state.joinMotd = Carpet428Settings.joinMotd;
-        state.quickDock = Carpet428Settings.quickDock;
-        state.todoList = Carpet428Settings.todoList;
+        state.joinMotd = Settings428.joinMotd;
+        state.quickDock = Settings428.quickDock;
+        state.todoList = Settings428.todoList;
         state.dimension = Carpet428Settings.commandDimension;
         state.cameraMode = Carpet428Settings.cameraMode;
         state.carefulBreak = Carpet428Settings.carefulBreak;
         state.carefulBreakMode = Carpet428Settings.carefulBreak ? CarefulBreakStore.getMode(player.getUUID()) : "off";
-        state.showJoinBanner = showJoinBanner && Carpet428Settings.joinMotd;
-        state.projects = Carpet428Settings.commandProjects;
-        state.guide = Carpet428Settings.commandGuide;
-        state.actions = Carpet428Settings.commandActions;
-        state.perimeters = Carpet428Settings.commandPerimeters;
-        state.exploration = Carpet428Settings.explorationManager;
-        state.stats = Carpet428Settings.commandStats;
-        state.waypoints = Carpet428Settings.commandWaypoints;
+        state.showJoinBanner = showJoinBanner && Settings428.joinMotd;
+        state.projects = Settings428.commandProjects;
+        state.guide = Settings428.commandGuide;
+        state.actions = Settings428.commandActions;
+        state.perimeters = Settings428.commandPerimeters;
+        state.exploration = Settings428.explorationManager;
+        state.stats = Settings428.commandStats;
+        state.waypoints = Settings428.commandWaypoints;
         if (state.waypoints) {
             List<WaypointInfo> wps = new java.util.ArrayList<>();
             for (smp.carpet428.waypoint.WaypointStore.Waypoint wp : smp.carpet428.waypoint.WaypointStore.all()) {
@@ -113,12 +114,12 @@ public final class ScreenOpenNetworking {
             }
             state.waypointList = wps;
         }
-        state.finder = Carpet428Settings.commandFinder;
+        state.finder = Settings428.commandFinder;
         if (state.finder) {
             state.finderPlaces = smp.carpet428.finder.FinderStore.all().stream()
                 .map(p -> p.name).sorted(String.CASE_INSENSITIVE_ORDER).toList();
         }
-        state.viewInv = Carpet428Settings.commandViewInventory && state.isOp;
+        state.viewInv = Settings428.commandViewInventory && state.isOp;
         ServerPlayNetworking.send(player, new DockStatePayload(GSON.toJson(state)));
     }
 

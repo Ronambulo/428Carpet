@@ -246,7 +246,7 @@ public final class CarpetRulesScreen extends UiScreen {
 
     /** Categoría de una regla dentro de su mod (la primera que no sea el propio mod ni genérica). */
     private static String modCategory(RuleSnapshot r) {
-        if ("Aeternum".equalsIgnoreCase(r.sourceMod) && r.name != null) {
+        if (("Aeternum".equalsIgnoreCase(r.sourceMod) || "428".equalsIgnoreCase(r.sourceMod)) && r.name != null) {
             String mapped = CARPET428_FOLDERS.get(r.name);
             if (mapped != null) return mapped;
         }

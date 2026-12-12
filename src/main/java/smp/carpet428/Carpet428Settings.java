@@ -3,15 +3,10 @@ package smp.carpet428;
 import carpet.api.settings.Rule;
 import carpet.api.settings.RuleCategory;
 
+/** Reglas de AECarpet (heredadas de Aeternum) que cambian el comportamiento de Minecraft. */
 public class Carpet428Settings {
-    @Rule(categories = {"CARPET428", RuleCategory.COMMAND})
-    public static boolean explorationManager = true;
-
     @Rule(categories = {"CARPET428", RuleCategory.FEATURE})
     public static boolean allowPlayerExploration = true;
-
-    @Rule(categories = {"CARPET428", RuleCategory.FEATURE})
-    public static boolean mapShowAllPlayers = true;
 
     @Rule(categories = {"CARPET428", RuleCategory.FEATURE})
     public static boolean instamineDeepslate = false;
@@ -27,30 +22,6 @@ public class Carpet428Settings {
 
     @Rule(categories = {"CARPET428", RuleCategory.FEATURE}, options = {"vanilla", "farm_only", "disable"})
     public static String endermanGriefing = "vanilla";
-
-    @Rule(categories = {"CARPET428", RuleCategory.FEATURE})
-    public static boolean todoList = true;
-
-    @Rule(categories = {"CARPET428", RuleCategory.COMMAND})
-    public static boolean commandPerimeters = true;
-
-    @Rule(categories = {"CARPET428", RuleCategory.COMMAND})
-    public static boolean commandFinder = true;
-
-    @Rule(categories = {"CARPET428", RuleCategory.COMMAND})
-    public static boolean commandActions = true;
-
-    @Rule(categories = {"CARPET428", RuleCategory.FEATURE})
-    public static boolean joinMotd = true;
-
-    @Rule(categories = {"CARPET428", RuleCategory.FEATURE})
-    public static boolean quickDock = true;
-
-    @Rule(categories = {"CARPET428", RuleCategory.COMMAND})
-    public static boolean commandGuide = true;
-
-    @Rule(categories = {"CARPET428", RuleCategory.COMMAND})
-    public static boolean commandProjects = true;
 
     @Rule(categories = {"CARPET428", RuleCategory.COMMAND})
     public static boolean commandDimension = true;
@@ -73,16 +44,7 @@ public class Carpet428Settings {
     @Rule(categories = {"CARPET428", RuleCategory.FEATURE}, options = {"false", "true", "silence"})
     public static String updateSuppressionCrashFix = "false";
 
-    @Rule(categories = {"CARPET428", RuleCategory.COMMAND})
-    public static boolean commandViewInventory = true;
-
-    @Rule(categories = {"CARPET428", RuleCategory.COMMAND})
-    public static boolean commandStats = true;
-
     @Rule(categories = {"CARPET428", RuleCategory.FEATURE})
     public static boolean aeStackableShulkersFixes = false;
-
-    @Rule(categories = {"CARPET428", RuleCategory.COMMAND})
-    public static boolean commandWaypoints = true;
 
 }

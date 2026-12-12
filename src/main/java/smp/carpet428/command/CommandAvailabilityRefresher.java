@@ -4,6 +4,7 @@ import java.util.Objects;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import smp.carpet428.Carpet428Settings;
+import smp.carpet428.Settings428;
 import smp.carpet428.network.ScreenOpenNetworking;
 import smp.carpet428.stats.PlayerRegistryStore;
 
@@ -31,45 +32,45 @@ public final class CommandAvailabilityRefresher {
     }
 
     public static void initialize() {
-        lastTodoEnabled = Carpet428Settings.todoList;
-        lastExplorationManagerEnabled = Carpet428Settings.explorationManager;
+        lastTodoEnabled = Settings428.todoList;
+        lastExplorationManagerEnabled = Settings428.explorationManager;
         lastExplorationGuardEnabled = Carpet428Settings.allowPlayerExploration;
-        lastPerimetersEnabled = Carpet428Settings.commandPerimeters;
-        lastFinderEnabled = Carpet428Settings.commandFinder;
-        lastActionsEnabled = Carpet428Settings.commandActions;
-        lastJoinMotdEnabled = Carpet428Settings.joinMotd;
-        lastQuickDockEnabled = Carpet428Settings.quickDock;
-        lastGuideEnabled = Carpet428Settings.commandGuide;
-        lastProjectsEnabled = Carpet428Settings.commandProjects;
+        lastPerimetersEnabled = Settings428.commandPerimeters;
+        lastFinderEnabled = Settings428.commandFinder;
+        lastActionsEnabled = Settings428.commandActions;
+        lastJoinMotdEnabled = Settings428.joinMotd;
+        lastQuickDockEnabled = Settings428.quickDock;
+        lastGuideEnabled = Settings428.commandGuide;
+        lastProjectsEnabled = Settings428.commandProjects;
         lastDimensionEnabled = Carpet428Settings.commandDimension;
         lastBotInventoryEnabled = Carpet428Settings.editBotInventory;
         lastCameraMode = Carpet428Settings.cameraMode;
         lastHatEnabled = Carpet428Settings.commandHat;
         lastCarefulBreakEnabled = Carpet428Settings.carefulBreak;
-        lastViewInventoryEnabled = Carpet428Settings.commandViewInventory;
-        lastStatsEnabled = Carpet428Settings.commandStats;
-        lastWaypointsEnabled = Carpet428Settings.commandWaypoints;
+        lastViewInventoryEnabled = Settings428.commandViewInventory;
+        lastStatsEnabled = Settings428.commandStats;
+        lastWaypointsEnabled = Settings428.commandWaypoints;
     }
 
     public static void tick(MinecraftServer server) {
-        boolean todoEnabled = Carpet428Settings.todoList;
-        boolean explorationManagerEnabled = Carpet428Settings.explorationManager;
+        boolean todoEnabled = Settings428.todoList;
+        boolean explorationManagerEnabled = Settings428.explorationManager;
         boolean explorationGuardEnabled = Carpet428Settings.allowPlayerExploration;
-        boolean perimetersEnabled = Carpet428Settings.commandPerimeters;
-        boolean finderEnabled = Carpet428Settings.commandFinder;
-        boolean actionsEnabled = Carpet428Settings.commandActions;
-        boolean joinMotdEnabled = Carpet428Settings.joinMotd;
-        boolean quickDockEnabled = Carpet428Settings.quickDock;
-        boolean guideEnabled = Carpet428Settings.commandGuide;
-        boolean projectsEnabled = Carpet428Settings.commandProjects;
+        boolean perimetersEnabled = Settings428.commandPerimeters;
+        boolean finderEnabled = Settings428.commandFinder;
+        boolean actionsEnabled = Settings428.commandActions;
+        boolean joinMotdEnabled = Settings428.joinMotd;
+        boolean quickDockEnabled = Settings428.quickDock;
+        boolean guideEnabled = Settings428.commandGuide;
+        boolean projectsEnabled = Settings428.commandProjects;
         boolean dimensionEnabled = Carpet428Settings.commandDimension;
         boolean botInventoryEnabled = Carpet428Settings.editBotInventory;
         String cameraMode = Carpet428Settings.cameraMode;
         boolean hatEnabled = Carpet428Settings.commandHat;
         boolean carefulBreakEnabled = Carpet428Settings.carefulBreak;
-        boolean viewInventoryEnabled = Carpet428Settings.commandViewInventory;
-        boolean statsEnabled = Carpet428Settings.commandStats;
-        boolean waypointsEnabled = Carpet428Settings.commandWaypoints;
+        boolean viewInventoryEnabled = Settings428.commandViewInventory;
+        boolean statsEnabled = Settings428.commandStats;
+        boolean waypointsEnabled = Settings428.commandWaypoints;
         if (todoEnabled == lastTodoEnabled
             && explorationManagerEnabled == lastExplorationManagerEnabled
             && explorationGuardEnabled == lastExplorationGuardEnabled

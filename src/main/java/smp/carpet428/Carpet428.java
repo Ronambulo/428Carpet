@@ -143,7 +143,7 @@ public class Carpet428 implements ModInitializer {
 		});
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
 			PlayerRegistryStore.onPlayerJoin(server, handler.player);
-			ScreenOpenNetworking.sendDockState(handler.player, Carpet428Settings.joinMotd);
+			ScreenOpenNetworking.sendDockState(handler.player, Settings428.joinMotd);
 			PerimeterNetworking.sendHud(handler.player);
 			MaterialsStore.onPlayerJoin(handler.player);
 			if (handler.player instanceof EntityPlayerMPFake bot) FakePlayerReloadManager.onFakePlayerJoin(bot);

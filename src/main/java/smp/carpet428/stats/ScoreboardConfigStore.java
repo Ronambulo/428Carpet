@@ -37,7 +37,7 @@ import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.PlayerScoreEntry;
 import net.minecraft.world.scores.Scoreboard;
 import smp.carpet428.Carpet428;
-import smp.carpet428.Carpet428Settings;
+import smp.carpet428.Settings428;
 
 public final class ScoreboardConfigStore {
     public static final String TRACKER_DIG_ALL = "carpet428:dig_all";
@@ -266,7 +266,7 @@ public final class ScoreboardConfigStore {
     }
 
     public static boolean handleChat(ServerPlayer player, String rawMessage) {
-        if (!Carpet428Settings.commandStats || player == null || rawMessage == null) {
+        if (!Settings428.commandStats || player == null || rawMessage == null) {
             return false;
         }
         String trimmed = rawMessage.trim();

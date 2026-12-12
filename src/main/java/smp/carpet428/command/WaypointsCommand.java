@@ -26,7 +26,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Relative;
 import net.minecraft.world.level.Level;
-import smp.carpet428.Carpet428Settings;
+import smp.carpet428.Settings428;
 import smp.carpet428.waypoint.WaypointStore;
 import smp.carpet428.waypoint.WaypointStore.Waypoint;
 
@@ -39,7 +39,7 @@ public final class WaypointsCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(literal("waypoints")
-            .requires(source -> Carpet428Settings.commandWaypoints)
+            .requires(source -> Settings428.commandWaypoints)
             .then(literal("list").executes(WaypointsCommand::list))
             .then(literal("add")
                 .then(argument("nombre", StringArgumentType.word())

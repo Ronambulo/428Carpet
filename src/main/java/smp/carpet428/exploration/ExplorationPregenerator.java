@@ -9,7 +9,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import smp.carpet428.Carpet428;
-import smp.carpet428.Carpet428Settings;
+import smp.carpet428.Settings428;
 import smp.carpet428.config.Carpet428Config;
 import smp.carpet428.config.AllowedGenerationArea;
 
@@ -49,7 +49,7 @@ public final class ExplorationPregenerator {
 
     public static void tick(MinecraftServer server) {
         if (++tick % SAMPLE_INTERVAL_TICKS == 0) sample(server);
-        if (!Carpet428Settings.explorationManager) return;
+        if (!Settings428.explorationManager) return;
         if (!state.active) return;
         if (!isHealthy()) return;
         double factor = speedInfo().factor();

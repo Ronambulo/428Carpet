@@ -49,7 +49,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.storage.LevelResource;
 import smp.carpet428.Carpet428;
-import smp.carpet428.Carpet428Settings;
+import smp.carpet428.Settings428;
 import smp.carpet428.network.MaterialsNetworking;
 
 public final class MaterialsStore {
@@ -248,7 +248,7 @@ public final class MaterialsStore {
 	 */
 	public static void refresh(ServerPlayer requester) {
 		if (server == null) return;
-		if (!Carpet428Settings.commandProjects) return;
+		if (!Settings428.commandProjects) return;
 
 		long now = System.currentTimeMillis();
 		if (now - lastRefreshDiskCheckTime < REFRESH_COOLDOWN_MS) {
@@ -332,7 +332,7 @@ public final class MaterialsStore {
 
 	public static void tick() {
 		if (server == null) return;
-		if (!Carpet428Settings.commandProjects) {
+		if (!Settings428.commandProjects) {
 			wasCommandProjectsEnabled = false;
 			return;
 		}
@@ -396,7 +396,7 @@ public final class MaterialsStore {
 
 	/** Real-time O(1) chunk lookup + O(log k) binary search hook called from ServerWorldMixin. */
 	public static void onWorldBlockChanged(ServerLevel world, BlockPos pos, BlockState oldState, BlockState newState) {
-		if (!Carpet428Settings.commandProjects) return;
+		if (!Settings428.commandProjects) return;
 		if (oldState == newState || worldChunkIndex.isEmpty()) return;
 
 		Long2ObjectOpenHashMap<ChunkBinding[]> byChunk = worldChunkIndex.get(world.dimension());
@@ -426,7 +426,7 @@ public final class MaterialsStore {
 
 	/** Demand-driven verification hook called when any chunk finishes loading. */
 	public static void onChunkLoad(ServerLevel world, LevelChunk chunk, boolean generated) {
-		if (!Carpet428Settings.commandProjects || worldChunkIndex.isEmpty()) return;
+		if (!Settings428.commandProjects || worldChunkIndex.isEmpty()) return;
 		Long2ObjectOpenHashMap<ChunkBinding[]> byChunk = worldChunkIndex.get(world.dimension());
 		if (byChunk == null) return;
 
@@ -445,7 +445,7 @@ public final class MaterialsStore {
 	public static void onPlayerJoin(ServerPlayer player) {
 		if (player == null) return;
 		lastOverlaySignature.remove(player.getUUID());
-		if (Carpet428Settings.commandProjects) {
+		if (Settings428.commandProjects) {
 			syncPlayerOverlay(player, true);
 		}
 	}
@@ -453,7 +453,7 @@ public final class MaterialsStore {
 	public static void onPlayerWorldChange(ServerPlayer player) {
 		if (player == null) return;
 		lastOverlaySignature.remove(player.getUUID());
-		if (Carpet428Settings.commandProjects) {
+		if (Settings428.commandProjects) {
 			syncPlayerOverlay(player, true);
 		}
 	}
@@ -461,7 +461,7 @@ public final class MaterialsStore {
 	public static void onPlayerRespawn(ServerPlayer player) {
 		if (player == null) return;
 		lastOverlaySignature.remove(player.getUUID());
-		if (Carpet428Settings.commandProjects) {
+		if (Settings428.commandProjects) {
 			syncPlayerOverlay(player, true);
 		}
 	}
@@ -1210,7 +1210,7 @@ public final class MaterialsStore {
 	}
 
 	public static void forceScan() {
-		if (server == null || !Carpet428Settings.commandProjects) return;
+		if (server == null || !Settings428.commandProjects) return;
 		runImmediateStoragePass();
 		enqueueAllLoadedUnverifiedChunks();
 		pendingDataBroadcast = true;
@@ -1289,7 +1289,7 @@ public final class MaterialsStore {
 			lines.add(String.format(
 				java.util.Locale.ROOT,
 				"Total: %d proyecto(s) · cola=%d chunk(s) · memoria índice=%.2f MB · commandProjects=%s",
-				lists.size(), totalPending, totalBytes / (1024.0 * 1024.0), Carpet428Settings.commandProjects
+				lists.size(), totalPending, totalBytes / (1024.0 * 1024.0), Settings428.commandProjects
 			));
 		}
 		return lines;

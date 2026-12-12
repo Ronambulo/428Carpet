@@ -67,7 +67,7 @@ import net.minecraft.world.scores.ScoreHolder;
 import net.minecraft.world.scores.Scoreboard;
 import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 import smp.carpet428.Carpet428;
-import smp.carpet428.Carpet428Settings;
+import smp.carpet428.Settings428;
 import smp.carpet428.bot.BotInventoryOpener;
 import smp.carpet428.bot.OfflinePlayerSession;
 import smp.carpet428.motd.MotdMarkup;
@@ -116,7 +116,7 @@ public final class StatsNetworking {
     }
 
     private static void sendSnapshot(ServerPlayer player, boolean openScreen, String status, boolean error) {
-        if (!Carpet428Settings.commandStats || !player.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)) {
+        if (!Settings428.commandStats || !player.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)) {
             return;
         }
         if (!ProtocolHandshake.hasVersion(player, 2)) {
@@ -144,7 +144,7 @@ public final class StatsNetworking {
         String json = GSON.toJson(buildSnapshot(server));
         for (UUID viewerId : List.copyOf(ACTIVE_VIEWERS)) {
             ServerPlayer viewer = server.getPlayerList().getPlayer(viewerId);
-            if (viewer == null || viewer.hasDisconnected() || !Carpet428Settings.commandStats || !viewer.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)) {
+            if (viewer == null || viewer.hasDisconnected() || !Settings428.commandStats || !viewer.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)) {
                 ACTIVE_VIEWERS.remove(viewerId);
                 continue;
             }
@@ -247,7 +247,7 @@ public final class StatsNetworking {
     }
 
     private static void sendObjectiveDetail(ServerPlayer player, MinecraftServer server, String objectiveName) {
-        if (!Carpet428Settings.commandStats || !player.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER) || objectiveName == null || objectiveName.isEmpty()) {
+        if (!Settings428.commandStats || !player.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER) || objectiveName == null || objectiveName.isEmpty()) {
             return;
         }
         Scoreboard sb = server.getScoreboard();
@@ -303,7 +303,7 @@ public final class StatsNetworking {
     }
 
     private static void handleAction(MinecraftServer server, ServerPlayer player, StatsRegistryActionPayload payload) {
-        if (!Carpet428Settings.commandStats || !player.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER) || !ProtocolHandshake.hasVersion(player, 2)) {
+        if (!Settings428.commandStats || !player.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER) || !ProtocolHandshake.hasVersion(player, 2)) {
             return;
         }
         ACTIVE_VIEWERS.add(player.getUUID());
@@ -1355,7 +1355,7 @@ public final class StatsNetworking {
 
     /** Todos los jugadores con alguna puntuación; score = en cuántos objetivos aparecen. */
     private static void sendScorePlayers(ServerPlayer player, MinecraftServer server) {
-        if (!Carpet428Settings.commandStats || !player.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)) return;
+        if (!Settings428.commandStats || !player.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)) return;
         Scoreboard sb = server.getScoreboard();
         Map<String, EnumSet<EntryType>> types = typesByName();
         Map<String, String> uuids = uuidsByName(server);
@@ -1403,7 +1403,7 @@ public final class StatsNetworking {
 
     /** Puntuaciones de un jugador en cada objetivo, con su puesto. owner = nombre del objetivo. */
     private static void sendPlayerScores(ServerPlayer player, MinecraftServer server, String name) {
-        if (!Carpet428Settings.commandStats || !player.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER) || name == null || name.isBlank()) return;
+        if (!Settings428.commandStats || !player.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER) || name == null || name.isBlank()) return;
         Scoreboard sb = server.getScoreboard();
         List<ScoreboardEntrySnapshot> out = new ArrayList<>();
         for (Objective obj : sb.getObjectives()) {

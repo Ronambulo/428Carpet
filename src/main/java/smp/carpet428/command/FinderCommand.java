@@ -6,7 +6,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
-import smp.carpet428.Carpet428Settings;
+import smp.carpet428.Settings428;
 import smp.carpet428.finder.FinderContainer;
 import smp.carpet428.finder.FinderHints;
 import smp.carpet428.finder.FinderItemNames;
@@ -43,15 +43,15 @@ public final class FinderCommand {
     private static final int NEAR_ME_RADIUS = 20;
     private FinderCommand() { }
     public static void register(CommandDispatcher<CommandSourceStack> d) {
-        d.register(literal("find").requires(s -> Carpet428Settings.commandFinder)
+        d.register(literal("find").requires(s -> Settings428.commandFinder)
             .then(argument("lugar", StringArgumentType.word()).suggests(FinderCommand::suggestQueryPlaces)
                 .then(argument("texto", StringArgumentType.greedyString()).suggests((c, b) -> FinderItemNames.suggest(b.getRemaining(), b)).executes(c -> query(c, false)))));
-        d.register(literal("count").requires(s -> Carpet428Settings.commandFinder)
+        d.register(literal("count").requires(s -> Settings428.commandFinder)
             .then(argument("lugar", StringArgumentType.word()).suggests(FinderCommand::suggestQueryPlaces)
                 .then(argument("texto", StringArgumentType.greedyString()).suggests((c, b) -> FinderItemNames.suggest(b.getRemaining(), b)).executes(c -> query(c, true)))));
-        d.register(literal("findmark").requires(s -> Carpet428Settings.commandFinder)
+        d.register(literal("findmark").requires(s -> Settings428.commandFinder)
             .then(argument("pos", BlockPosArgument.blockPos()).executes(FinderCommand::markOne)));
-        d.register(literal("finder").requires(s -> Carpet428Settings.commandFinder && s.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
+        d.register(literal("finder").requires(s -> Settings428.commandFinder && s.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
             .then(literal("help").executes(FinderCommand::help))
             .then(literal("list").executes(FinderCommand::list))
             .then(literal("remove").then(argument("name",StringArgumentType.word()).suggests(FinderCommand::suggestStoredPlaces).executes(FinderCommand::remove)))

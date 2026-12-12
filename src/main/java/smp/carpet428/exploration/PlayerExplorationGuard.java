@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Relative;
 import smp.carpet428.Carpet428;
 import smp.carpet428.Carpet428Settings;
+import smp.carpet428.Settings428;
 import smp.carpet428.config.Carpet428Config;
 
 import java.util.Map;
@@ -27,7 +28,7 @@ public final class PlayerExplorationGuard {
     }
 
     public static void tick(MinecraftServer server) {
-        if (Carpet428Settings.explorationManager || Carpet428Settings.allowPlayerExploration) {
+        if (Settings428.explorationManager || Carpet428Settings.allowPlayerExploration) {
             missingDimensionsWarningLogged.clear();
             return;
         }

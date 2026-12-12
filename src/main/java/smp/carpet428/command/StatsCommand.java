@@ -29,7 +29,7 @@ import net.minecraft.world.scores.PlayerScoreEntry;
 import net.minecraft.world.scores.Scoreboard;
 import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 import smp.carpet428.Carpet428;
-import smp.carpet428.Carpet428Settings;
+import smp.carpet428.Settings428;
 import smp.carpet428.network.StatsNetworking;
 import smp.carpet428.stats.PlayerRegistryStore;
 import smp.carpet428.stats.PlayerRegistryStore.Entry;
@@ -114,7 +114,7 @@ public final class StatsCommand {
         apiNode.then(apiStatNode);
 
         dispatcher.register(literal("stats")
-            .requires(source -> Carpet428Settings.commandStats)
+            .requires(source -> Settings428.commandStats)
             .executes(context -> {
                 if (!context.getSource().permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)) {
                     context.getSource().sendFailure(Component.literal("Solo administradores pueden abrir el panel /stats. Usa /stats scoreboard <categoría> <stat>."));

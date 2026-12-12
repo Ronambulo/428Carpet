@@ -14,7 +14,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.phys.AABB;
 import smp.carpet428.Carpet428;
-import smp.carpet428.Carpet428Settings;
+import smp.carpet428.Settings428;
 import smp.carpet428.network.PerimeterNetworking;
 
 /** Server-tick World Eater monitor: tracks chunk load state, TNT explosion Y levels, and stalls in real game ticks. */
@@ -55,7 +55,7 @@ public final class WorldEaterMonitor {
     }
 
     public static void tick(MinecraftServer server) {
-        if (!Carpet428Settings.commandPerimeters) return;
+        if (!Settings428.commandPerimeters) return;
         boolean frozen = server.tickRateManager().isFrozen();
         boolean anyTransition = false;
         boolean anyActive = false;

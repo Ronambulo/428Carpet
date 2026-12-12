@@ -22,12 +22,16 @@ Interfaz visual para buscar, filtrar y modificar en vivo todas las reglas de **F
 - **Todas:** Lista completa de reglas cargadas en el servidor.
 - **Modificadas:** Muestra únicamente las reglas cuyo valor actual difiere del default.
 - **Por Manager / Mod:** Agrupa por `428`, `Carpet`, `Carpet Extra`, `Carpet Org`, `Chronos`, `TIS Addition`, etc.
-- **Subcarpetas de 428:**
+- **Subcarpetas de 428** (reglas que activan piezas del propio mod):
+  - `Syncmatica` (`syncmaticaSync`)
+  - `HUD y menú` (`quickDock`, `todoList`, `joinMotd`, `explorationManager`, `mapShowAllPlayers`)
+  - `Comandos` (`commandStats`, `commandPerimeters`, `commandProjects`, `commandFinder`, `commandActions`, `commandGuide`, `commandViewInventory`, `commandWaypoints`)
+- **Subcarpetas de Aeternum** (AECarpet: reglas que cambian el comportamiento de Minecraft):
   - `Bots` (`reloadFakePlayers`, `editBotInventory`)
-  - `Comandos` (`commandStats`, `commandPerimeters`, `commandProjects`, etc.)
-  - `Feature`
-  - `HUD & Dock` (`quickDock`, `todoList`, `joinMotd`, `explorationManager`, `allowPlayerExploration`)
-  - `Mundo & Mecánicas` (`cameraMode`, `updateSuppressionCrashFix`, `instamineDeepslate`, etc.)
+  - `HUD y menú` (`allowPlayerExploration`)
+  - `Comandos` (`commandDimension`, `commandHat`)
+  - `Mundo y mecánicas` (`cameraMode`, `carefulBreak`, `updateSuppressionCrashFix`, `phantomSpawning`, `endermanGriefing`, `aeStackableShulkersFixes`)
+  - `Feature` (`instamineDeepslate`, `allowUnlimitedPlayerSpeed`, `naturalIceFormation`)
 
 ### Buscador Superior
 Filtra instantáneamente por **nombre de regla** o **descripción**.

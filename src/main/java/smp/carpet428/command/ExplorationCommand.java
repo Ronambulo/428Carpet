@@ -37,7 +37,7 @@ public final class ExplorationCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(literal("exploration")
-            .requires(source -> smp.carpet428.Carpet428Settings.explorationManager)
+            .requires(source -> smp.carpet428.Settings428.explorationManager)
             .then(literal("map")
                 .executes(context -> { try { ExplorationMapNetworking.open(context.getSource().getPlayerOrException()); return 1; } catch (com.mojang.brigadier.exceptions.CommandSyntaxException exception) { context.getSource().sendFailure(Component.literal("Este comando solo puede abrirse dentro del juego.")); return 0; } }))
             .then(literal("pregen")

@@ -12,7 +12,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import smp.carpet428.Carpet428Settings;
+import smp.carpet428.Settings428;
 import smp.carpet428.perimeters.BlockCluster;
 import smp.carpet428.perimeters.BotGridManager;
 import smp.carpet428.perimeters.Perimeter;
@@ -37,7 +37,7 @@ public final class PerimeterNetworking {
     }
 
     private static void handleAction(ServerPlayer player, MinecraftServer server, PerimeterActionPayload payload) {
-        if (!Carpet428Settings.commandPerimeters) return;
+        if (!Settings428.commandPerimeters) return;
         Perimeter p = PerimeterStore.get(payload.perimeterId());
         switch (payload.action()) {
             case "update" -> {
@@ -201,7 +201,7 @@ public final class PerimeterNetworking {
 
     public static void sendHud(ServerPlayer player) {
         if (!ServerPlayNetworking.canSend(player, PerimeterHudPayload.ID)) return;
-        if (!Carpet428Settings.commandPerimeters) {
+        if (!Settings428.commandPerimeters) {
             ServerPlayNetworking.send(player, new PerimeterHudPayload(""));
             return;
         }

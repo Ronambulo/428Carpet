@@ -16,7 +16,7 @@ import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import smp.carpet428.Carpet428Settings;
+import smp.carpet428.Settings428;
 import smp.carpet428.network.PerimeterNetworking;
 import smp.carpet428.perimeters.Perimeter;
 import smp.carpet428.perimeters.PerimeterScanner;
@@ -33,7 +33,7 @@ public final class PerimeterCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(literal("perimeter")
-            .requires(src -> Carpet428Settings.commandPerimeters)
+            .requires(src -> Settings428.commandPerimeters)
             .executes(ctx -> {
                 if (ctx.getSource().getEntity() instanceof ServerPlayer player) {
                     PerimeterNetworking.sendSnapshot(player, true);

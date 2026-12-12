@@ -12,7 +12,7 @@ El sistema de **Dock Rápido** centraliza los accesos a las interfaces de 428 Ca
 
 ## 1. Requisitos y Reglas Configurables
 
-Todas estas reglas pertenecen a la categoría `CARPET428` y se configuran con `/carpet <regla> <valor>` o desde `/rules`:
+`quickDock`, `joinMotd` y `todoList` son reglas de **428** (categoría `428`); `cameraMode`, `carefulBreak` y `commandDimension` son de **AECarpet** (categoría `CARPET428`, «Aeternum» en `/rules`). Todas se configuran con `/carpet <regla> <valor>` o desde `/rules`:
 
 | Regla | Default | Valores | Qué habilita |
 | --- | --- | --- | --- |

@@ -13,7 +13,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import smp.carpet428.Carpet428;
-import smp.carpet428.Carpet428Settings;
+import smp.carpet428.Settings428;
 import smp.carpet428.finder.FinderContainer;
 import smp.carpet428.finder.FinderHints;
 import smp.carpet428.finder.FinderItemNames;
@@ -78,7 +78,7 @@ public final class FinderNetworking {
     }
 
     private static void run(ServerPlayer player, FinderQueryPayload payload, Result r) {
-        if (!Carpet428Settings.commandFinder) { r.error = "El buscador está desactivado en este servidor."; return; }
+        if (!Settings428.commandFinder) { r.error = "El buscador está desactivado en este servidor."; return; }
         String item = FinderItemNames.resolve(r.query);
         if (item == null) { r.error = "Ítem no válido: " + r.query; return; }
         r.item = item;
